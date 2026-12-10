@@ -22,6 +22,10 @@ classDiagram
         ~carregar(Path arquivo) TrieST
         ~normalizar(String texto) String
         ~palavraValida(String palavra) boolean
+        -menu(int total) void
+        -consultar(TrieST trie, String palavra) void
+        -autocompletar(TrieST trie, String prefixo) void
+        -informacoes(Path arquivo, int total) void
     }
     class TrieST~Value~ {
         -Node root
@@ -57,6 +61,16 @@ javac -encoding UTF-8 TrieST.java Main.java
 java Main
 ```
 
+O menu apresenta consulta exata (01), autocomplete por prefixo (02), informações da base (03) e saída (00). As sugestões são numeradas e o tempo da operação na Trie é exibido em milissegundos, sem incluir a impressão dos resultados. Pressione Enter após cada operação para retornar ao menu.
+
+Em terminais sem suporte a cores ANSI, execute:
+
+```bash
+java Main --sem-cor
+```
+
+Para ativar cores explicitamente em um terminal compatível, use `java Main --cor`.
+
 Para usar outro arquivo, com uma palavra por linha:
 
 ```bash
@@ -90,6 +104,7 @@ Execute `java Main` e confira o total de 2662 palavras carregadas.
 | 1 | `compu` | Palavra não cadastrada |
 | 2 | `comp` | 11 sugestões, em ordem alfabética |
 | 2 | `xyz` | Nenhuma sugestão |
+| 3 | — | Informações da base |
 | 0 | — | Encerra o programa |
 
 A demonstração permite observar que uma chave completa é marcada pelo valor armazenado no nó final, enquanto um prefixo pode existir sem ser uma palavra cadastrada. A busca exata percorre os caracteres; o autocomplete localiza o prefixo e percorre sua subárvore. O custo da coleta depende também do tamanho dessa subárvore e da saída produzida.
