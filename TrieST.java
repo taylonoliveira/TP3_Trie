@@ -1,10 +1,3 @@
-/*
- * Adaptado do TrieST.java fornecido pelo professor de ACD.
- * Referência: Robert Sedgewick e Kevin Wayne, Algorithms, 4th ed., seção 5.2.
- * https://algs4.cs.princeton.edu/52trie/TrieST.java.html
- * Métodos centrais preservados; demonstração original e operações de
- * padrão e maior prefixo omitidas por não serem necessárias à aplicação.
- */
 import java.util.Queue;
 import java.util.LinkedList;
 public class TrieST<Value> {
