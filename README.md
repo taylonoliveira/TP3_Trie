@@ -2,6 +2,8 @@
 
 Algoritmos e Classificação de Dados — Engenharia de Computação — UNIPAMPA.
 
+**Autor:** Taylon Pinto de Oliveira.
+
 ## 1. Domínio do problema
 
 O trabalho consiste em uma aplicação de consulta e autocompletar palavras em inglês. Quando o usuário conhece apenas o início de uma palavra, pode informar um prefixo e obter as palavras cadastradas que começam por ele. Também pode consultar se uma palavra completa pertence à base de vocabulário.
@@ -229,3 +231,13 @@ Em 10/12/2026, os arquivos `Main.java`, `TrieST.java` e `palavras.txt` foram con
 | Saída | Opção 00 | Programa encerrado |
 
 Os testes são verificações funcionais, não um benchmark comparativo. A medição pontual exibida pelo programa varia com a execução e o ambiente. O código Java foi mantido sem alterações nesta revisão de documentação.
+
+## 10. Declaração de uso de IA
+
+No TP3 — Autocompletar palavras com Trie, o ChatGPT foi utilizado como ferramenta de apoio à adaptação e revisão da implementação em Java, à organização da aplicação, à documentação e à preparação de verificações funcionais.
+
+**Adaptações presentes na solução:** A solução adapta a Trie de referência ao domínio de autocomplete, mantém apenas as operações necessárias à aplicação e separa o menu, a validação das entradas e o carregamento do vocabulário da estrutura de dados.
+
+**Fontes e evidências de verificação:** Enunciado do TP3, implementação de Trie fornecida pelo professor, referência de Sedgewick e Wayne indicada neste README, base CambridgeWords e casos de execução documentados na seção 9.
+
+**Revisão e responsabilidade:** esta declaração registra o apoio da IA e deve ser confirmada pelo autor antes da entrega. Conforme o plano de ensino, o autor deve identificar os ajustes que realizou pessoalmente e as verificações que efetuou, assumir a responsabilidade pelo conteúdo e pelos resultados e ser capaz de explicar e defender o trabalho. Não se atribuem ao autor verificações pessoais ainda não confirmadas.
