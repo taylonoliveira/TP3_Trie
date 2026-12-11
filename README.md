@@ -236,8 +236,4 @@ Os testes são verificações funcionais, não um benchmark comparativo. A medi�
 
 No TP3 — Autocompletar palavras com Trie, o ChatGPT foi utilizado como ferramenta de apoio à adaptação e revisão da implementação em Java, à organização da aplicação, à documentação e à preparação de verificações funcionais.
 
-**Adaptações presentes na solução:** A solução adapta a Trie de referência ao domínio de autocomplete, mantém apenas as operações necessárias à aplicação e separa o menu, a validação das entradas e o carregamento do vocabulário da estrutura de dados.
-
-**Fontes e evidências de verificação:** Enunciado do TP3, implementação de Trie fornecida pelo professor, referência de Sedgewick e Wayne indicada neste README, base CambridgeWords e casos de execução documentados na seção 9.
-
 **Confirmação e responsabilidade:** declaração de uso de IA confirmada pelo autor em 11/12/2026. O autor assume a responsabilidade pela versão entregue, pela conferência do conteúdo e dos resultados e pela preparação para explicar e defender o trabalho, conforme o plano de ensino. As adaptações e evidências acima descrevem o projeto e as verificações registradas; não constituem afirmação de que todos os testes foram executados pessoalmente pelo autor.
