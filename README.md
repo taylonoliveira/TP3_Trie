@@ -105,6 +105,50 @@ classDiagram
 
 As operações `delete()` e `keys()` permanecem na classe TrieST por fazerem parte da implementação de referência, mas não são opções do menu.
 
+### Fluxograma da aplicação
+
+```mermaid
+flowchart TD
+    A([Executar java Main]) --> B[Criar Trie vazia]
+    B --> C[Ler arquivo TXT]
+    C --> D{Carregamento válido?}
+    D -->|Não| E[Exibir mensagem e encerrar]
+    D -->|Sim| F[Trie preenchida em memória]
+    F --> G[Exibir menu]
+    G --> H{Opção}
+    H -->|01| I[Normalizar e validar palavra]
+    H -->|02| J[Normalizar e validar prefixo]
+    H -->|03| K[Exibir informações]
+    H -->|00 ou fim da entrada| L([Encerrar])
+    H -->|Inválida| M[Exibir aviso]
+    I -->|Válida| N[contains]
+    J -->|Válido| O[keysWithPrefix]
+    I -->|Inválida| M
+    J -->|Inválido| M
+    N --> P[Exibir resultado e tempo]
+    O --> P
+    P --> Q[Aguardar Enter]
+    K --> Q
+    M --> Q
+    Q --> G
+```
+
+### Exemplo visual de compartilhamento de prefixos
+
+```mermaid
+flowchart TD
+    R((raiz)) -->|c| C((c))
+    C -->|a| A((a))
+    A -->|r| CR((car))
+    A -->|t| CT((cat))
+    CR -->|d| CD((card))
+    CR -->|e| CE((care))
+    classDef terminal fill:#d6f0e2,stroke:#217346,color:#163d28
+    class CR,CT,CD,CE terminal
+```
+
+Exemplo didático com quatro palavras. Os nós verdes têm valor associado (`true`); os demais têm `val = null`. As letras correspondem aos índices das referências no vetor `next` do nó pai, não a um atributo de caractere no próprio nó. O nó de `car` é terminal e possui filhos. A busca por `ca` localiza esse prefixo e coleta `car`, `card`, `care` e `cat` em profundidade, em ordem alfabética.
+
 ### Complexidade e limitações
 
 Para uma chave de comprimento m, a busca exata e a inserção percorrem até m caracteres, com custo O(m) considerando o alfabeto fixo de 256 posições. A localização de um prefixo de comprimento p custa O(p); a coleta posterior depende do número de nós da subárvore visitada e do comprimento total das palavras retornadas. Cada nó possui 256 posições para referências, o que simplifica o acesso aos filhos, mas pode consumir memória mesmo quando poucos filhos existem.
@@ -167,3 +211,21 @@ Execute `java Main` e confira o total de 2662 palavras carregadas.
 A demonstração permite observar que uma chave completa é marcada pelo valor armazenado no nó final, enquanto um prefixo pode existir sem ser uma palavra cadastrada. A busca exata percorre os caracteres; o autocomplete localiza o prefixo e percorre sua subárvore. O custo da coleta depende também do tamanho dessa subárvore e da saída produzida.
 
 Na compilação, pode aparecer o aviso de conversão genérica não verificada de `Object` para `Value`, presente no modelo de Trie estudado. Use versões compatíveis de `java` e `javac`.
+
+## 9. Validação da entrega
+
+Em 10/12/2026, os arquivos `Main.java`, `TrieST.java` e `palavras.txt` foram conferidos com os respectivos hashes de conteúdo do GitHub e executados com OpenJDK 21, usando `java Main --sem-cor`. Resultados observados:
+
+| Caso | Entrada | Resultado observado |
+|---|---|---|
+| Carregamento | `palavras.txt` | 2662 palavras distintas |
+| Consulta positiva | `computer` | Palavra cadastrada |
+| Consulta negativa | `compu` | Palavra não cadastrada |
+| Autocomplete | `comp` | 11 sugestões em ordem alfabética |
+| Prefixo inexistente | `xyz` | Nenhuma sugestão |
+| Entrada inválida | `car123` | Rejeitada |
+| Normalização | ` COMPUTER ` | Palavra cadastrada |
+| Informações | Opção 03 | 2662 palavras, Trie de 256 vias |
+| Saída | Opção 00 | Programa encerrado |
+
+Os testes são verificações funcionais, não um benchmark comparativo. A medição pontual exibida pelo programa varia com a execução e o ambiente. O código Java foi mantido sem alterações nesta revisão de documentação.
